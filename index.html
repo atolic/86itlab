@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>86ITLab — AI-инженерия и разработка устройств под ключ | Обучение, прототипы, микроконтроллеры</title>
+<meta name="description" content="Лаборатория инженерных решений 86ITLab: обучение AI-инженерингу, программирование микроконтроллеров, разработка электронных схем и прототипов. От идеи — до готового устройства. Первая консультация — бесплатно.">
+<meta property="og:title" content="86ITLab — от замысла до железа">
+<meta property="og:description" content="Обучение AI-инженерингу и разработка технологических продуктов: от идеи, схемы и кода — до готового прототипа.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Фоновые слои: сетка со «следами» и зерно -->
+<div class="bg-grid" aria-hidden="true">
+  <span class="grid-line" style="left:8%"></span>
+  <span class="grid-line trace" style="left:8%;--dur:9s;--delay:0s"></span>
+  <span class="grid-line" style="left:28%"></span>
+  <span class="grid-line trace" style="left:28%;--dur:12s;--delay:3s"></span>
+  <span class="grid-line" style="left:50%"></span>
+  <span class="grid-line trace" style="left:50%;--dur:7s;--delay:6s"></span>
+  <span class="grid-line" style="left:72%"></span>
+  <span class="grid-line trace" style="left:72%;--dur:11s;--delay:1.5s"></span>
+  <span class="grid-line" style="left:92%"></span>
+  <span class="grid-line trace" style="left:92%;--dur:8.5s;--delay:7s"></span>
+</div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<!-- ===================== 1. ШАПКА ===================== -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="86ITLab — на главную">
+      <span class="logo-mark">86<i>IT</i>Lab</span>
+      <span class="logo-sub">лаборатория инженерных решений</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a href="#solution">Обучение</a>
+      <a href="#services">Разработка проектов</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#process">Как работаем</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-btn" type="button" disabled title="Мультиязычная версия появится позже">RU</button>
+      <a class="btn btn-primary btn-sm" href="#contact">Обсудить проект</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== 2. HERO ===================== -->
+<section class="hero" id="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="kicker mono" data-reveal><span class="dot"></span>Ханты-Мансийск · онлайн по всей России и СНГ</p>
+      <h1 data-reveal>
+        <span class="line">Воплощаем идеи</span>
+        <span class="line">в реальные AI- и электронные</span>
+        <span class="line">продукты — <em>от обучения</em></span>
+        <span class="line"><em>до готового устройства</em></span>
+      </h1>
+      <p class="hero-sub" data-reveal>Обучаем AI-инженерингу, программированию микроконтроллеров, моделированию электронных схем и сопровождаем проекты на каждом этапе: от первой идеи и прототипа до готового решения «в железе».</p>
+      <p class="hero-benefit mono" data-reveal>→ Вы получаете не просто знания или консультацию, а понятный путь к работающему результату.</p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-primary" href="#contact">Обсудить мою идею</a>
+        <a class="btn btn-ghost" href="#portfolio">Посмотреть портфолио</a>
+      </div>
+      <p class="hero-note" data-reveal>Первая консультация — бесплатно. Поможем оценить идею, выбрать технологии и определить этапы реализации.</p>
+    </div>
+    <div class="hero-visual" data-reveal>
+      <figure class="schematic" role="img" aria-label="Схема пути проекта: идея, схема, прототип, готовый продукт">
+        <svg viewBox="0 0 520 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- печатные дорожки -->
+          <path class="trace-path" d="M60 60 H180 V120 H260" />
+          <path class="trace-path" d="M60 400 H180 V340 H260" />
+          <path class="trace-path" d="M460 60 H340 V120 H290" />
+          <path class="trace-path" d="M460 400 H340 V340 H290" />
+          <path class="trace-path" d="M60 230 H120" />
+          <path class="trace-path" d="M460 230 H400" />
+          <path class="trace-path" d="M275 145 V190" />
+          <path class="trace-path" d="M275 315 V270" />
+          <!-- контактные площадки -->
+          <g class="pads">
+            <circle cx="60" cy="60" r="5"/><circle cx="60" cy="400" r="5"/>
+            <circle cx="460" cy="60" r="5"/><circle cx="460" cy="400" r="5"/>
+            <circle cx="60" cy="230" r="5"/><circle cx="460" cy="230" r="5"/>
+          </g>
+          <!-- микросхема -->
+          <g class="chip">
+            <rect x="245" y="190" width="60" height="80" rx="6"/>
+            <text x="275" y="228" text-anchor="middle" class="chip-label">86IT</text>
+            <text x="275" y="244" text-anchor="middle" class="chip-label chip-label--dim">LAB</text>
+            <!-- ножки -->
+            <g class="pins">
+              <line x1="245" y1="202" x2="230" y2="202"/><line x1="245" y1="216" x2="230" y2="216"/>
+              <line x1="245" y1="244" x2="230" y2="244"/><line x1="245" y1="258" x2="230" y2="258"/>
+              <line x1="305" y1="202" x2="320" y2="202"/><line x1="305" y1="216" x2="320" y2="216"/>
+              <line x1="305" y1="244" x2="320" y2="244"/><line x1="305" y1="258" x2="320" y2="258"/>
+            </g>
+          </g>
+          <!-- этапы -->
+          <g class="stage">
+            <circle cx="60" cy="60" r="16"/><text x="60" y="33" text-anchor="middle">01</text><text x="60" y="64" text-anchor="middle" class="stage-name">ИДЕЯ</text>
+          </g>
+          <g class="stage">
+            <circle cx="460" cy="60" r="16"/><text x="460" y="33" text-anchor="middle">02</text><text x="460" y="64" text-anchor="middle" class="stage-name">СХЕМА</text>
+          </g>
+          <g class="stage">
+            <circle cx="60" cy="400" r="16"/><text x="60" y="433" text-anchor="middle">03</text><text x="60" y="404" text-anchor="middle" class="stage-name">ПРОТОТИП</text>
+          </g>
+          <g class="stage">
+            <circle cx="460" cy="400" r="16"/><text x="460" y="433" text-anchor="middle">04</text><text x="460" y="404" text-anchor="middle" class="stage-name">ПРОДУКТ</text>
+          </g>
+          <!-- импульсы по дорожкам -->
+          <circle class="pulse" r="3"><animateMotion dur="3.2s" repeatCount="indefinite" path="M60 60 H180 V120 H260"/></circle>
+          <circle class="pulse" r="3"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" path="M460 400 H340 V340 H290"/></circle>
+          <circle class="pulse" r="3"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M60 400 H180 V340 H260"/></circle>
+          <circle class="pulse" r="3"><animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite" path="M460 60 H340 V120 H290"/></circle>
+        </svg>
+      </figure>
+      <p class="hero-caption mono">Идея → Схема → Прототип → Готовый продукт</p>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>AI-инженерия</span><i>◆</i><span>микроконтроллеры</span><i>◆</i><span>электронные схемы</span><i>◆</i><span>прототипирование</span><i>◆</i><span>embedded-разработка</span><i>◆</i><span>3D-моделирование</span><i>◆</i><span>сопровождение проектов</span><i>◆</i>
+      <span>AI-инженерия</span><i>◆</i><span>микроконтроллеры</span><i>◆</i><span>электронные схемы</span><i>◆</i><span>прототипирование</span><i>◆</i><span>embedded-разработка</span><i>◆</i><span>3D-моделирование</span><i>◆</i><span>сопровождение проектов</span><i>◆</i>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. БЫСТРЫЕ ФАКТЫ ===================== -->
+<section class="section" id="facts">
+  <div class="container">
+    <p class="kicker mono" data-reveal><span class="dot"></span>экспертиза</p>
+    <h2 data-reveal>Экспертиза, которая помогает<br>доводить проекты до результата</h2>
+    <div class="fact-grid">
+      <article class="fact" data-reveal>
+        <p class="fact-num mono">/01</p>
+        <h3>AI-инженерия</h3>
+        <p>Обучение и разработка решений с применением искусственного интеллекта.</p>
+      </article>
+      <article class="fact" data-reveal>
+        <p class="fact-num mono">/02</p>
+        <h3>Электроника и микроконтроллеры</h3>
+        <p>Программирование, схемотехника, подбор компонентов и создание устройств.</p>
+      </article>
+      <article class="fact" data-reveal>
+        <p class="fact-num mono">/03</p>
+        <h3>Моделирование и прототипирование</h3>
+        <p>От цифровой модели и технической документации — к физическому прототипу.</p>
+      </article>
+      <article class="fact" data-reveal>
+        <p class="fact-num mono">/04</p>
+        <h3>Сопровождение проекта</h3>
+        <p>Помощь на каждом этапе: от идеи до тестирования, доработки и реализации.</p>
+      </article>
+    </div>
+    <p class="section-note" data-reveal>Наша команда объединяет опыт в IT, инженерии, программировании и разработке электронных устройств. Мы говорим понятным языком и помогаем даже тем, кто только начинает свой путь.</p>
+  </div>
+</section>
+<!-- ===================== 4. ПРОБЛЕМА ===================== -->
+<section class="section section--alt" id="problem">
+  <div class="container">
+    <p class="kicker mono" data-reveal><span class="dot"></span>с какими задачами приходят</p>
+    <h2 data-reveal>Есть идея — но непонятно,<br>как превратить её в работающий продукт?</h2>
+    <p class="section-lead" data-reveal>Многие перспективные проекты останавливаются ещё до создания первого прототипа: не хватает технических знаний, команды, оборудования или ясного плана действий.</p>
+    <div class="pain-grid">
+      <article class="pain" data-reveal>
+        <h3>Школьники и студенты</h3>
+        <ul>
+          <li>Неясно, с чего начать изучение AI, электроники или программирования.</li>
+          <li>Теория есть, но не хватает практики и реальных проектов для портфолио.</li>
+          <li>Сложно самостоятельно выбрать инструменты, платформы и компоненты.</li>
+          <li>Нет наставника, который объяснит сложное понятным языком.</li>
+        </ul>
+      </article>
+      <article class="pain" data-reveal>
+        <h3>Творческие специалисты и авторы идей</h3>
+        <ul>
+          <li>Есть концепция продукта, но нет технической команды для её реализации.</li>
+          <li>Непонятно, возможно ли воплотить идею технически и сколько это может стоить.</li>
+          <li>Сложно перейти от эскиза или описания к схеме, модели и прототипу.</li>
+          <li>Нет понимания, какие этапы нужны для выхода на готовый продукт.</li>
+        </ul>
+      </article>
+      <article class="pain" data-reveal>
+        <h3>Начинающие предприниматели и команды</h3>
+        <ul>
+          <li>Требуется быстро проверить жизнеспособность идеи.</li>
+          <li>Не хватает экспертизы в AI, электронике, встроенном ПО и разработке устройств.</li>
+          <li>Есть риск потратить бюджет на неподходящие решения или компоненты.</li>
+          <li>Нужен единый подрядчик, который сможет сопровождать проект комплексно.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="section-accent mono" data-reveal>→ Мы помогаем убрать неопределённость и превратить вашу идею в понятный, поэтапный план и реальный результат.</p>
+  </div>
+</section>
+
+<!-- ===================== 5. РЕШЕНИЕ ===================== -->
+<section class="section" id="solution">
+  <div class="container">
+    <p class="kicker mono" data-reveal><span class="dot"></span>два пути</p>
+    <h2 data-reveal>Выбирайте свой путь: научиться создавать<br>или доверить разработку профессионалам</h2>
+    <p class="section-lead" data-reveal>Вы можете освоить востребованные инженерные навыки самостоятельно с поддержкой экспертов или передать нам разработку проекта — полностью либо на отдельных этапах.</p>
+    <div class="path-grid">
+      <article class="path" data-reveal>
+        <p class="path-tag mono">направление / обучение</p>
+        <h3>Учитесь создавать реальные устройства и AI-решения</h3>
+        <p>Практическое обучение для школьников, студентов и начинающих инженеров. Осваивайте программирование, микроконтроллеры, электронные схемы, моделирование и создание собственных прототипов.</p>
+        <p class="path-list-title mono">что можно изучить:</p>
+        <ul class="check-list">
+          <li>Основы AI-инженерии</li>
+          <li>Программирование микроконтроллеров</li>
+          <li>Разработку и моделирование электронных схем</li>
+          <li>Работу с датчиками, исполнительными механизмами и платами</li>
+          <li>Создание прототипов устройств</li>
+          <li>Подготовку собственного проекта для портфолио или презентации</li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-goal="Хочу обучаться">Выбрать направление обучения</button>
+      </article>
+      <article class="path path--accent" data-reveal>
+        <p class="path-tag mono">направление / разработка</p>
+        <h3>Превратим вашу идею в прототип или готовый продукт</h3>
+        <p>Поможем проработать концепцию, подобрать технологии и компоненты, создать программную часть, электронную схему, модель и физический прототип.</p>
+        <p class="path-list-title mono">что входит в работу:</p>
+        <ul class="check-list">
+          <li>Первичная консультация и оценка идеи</li>
+          <li>Формирование технического задания</li>
+          <li>Проработка архитектуры решения</li>
+          <li>Подбор компонентов и технологий</li>
+          <li>Разработка программного обеспечения</li>
+          <li>Моделирование и разработка электроники</li>
+          <li>Создание и тестирование прототипа</li>
+          <li>Подготовка к дальнейшему производству или реализации</li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-goal="Хочу разработать проект">Обсудить разработку проекта</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. УСЛУГИ ===================== -->
+<section class="section section--alt" id="services">
+  <div class="container">
+    <p class="kicker mono" data-reveal><span class="dot"></span>направления работы</p>
+    <h2 data-reveal>От идеи до устройства:<br>полный цикл инженерной разработки</h2>
+    <div class="service-grid">
+      <article class="service service--lead" data-reveal>
+        <p class="fact-num mono">/01</p>
+        <h3>Бесплатная консультация по проекту</h3>
+        <p>Разберём вашу идею, оценим техническую реализуемость, определим возможные технологии и предложим первые шаги.</p>
+        <a class="btn btn-ghost btn-sm" href="#contact">Записаться на консультацию</a>
+      </article>
+      <article class="service" data-reveal>
+        <p class="fact-num mono">/02</p>
+        <h3>Разработка AI-решений</h3>
+        <p>Создание интеллектуальных функций и решений для устройств, сервисов, автоматизации и анализа данных.</p>
+      </article>
+      <article class="service" data-reveal>
+        <p class="fact-num mono">/03</p>
+        <h3>Программирование микроконтроллеров</h3>
+        <p>Разработка встроенного программного обеспечения для устройств, датчиков, контроллеров и систем автоматизации.</p>
+      </article>
+      <article class="service" data-reveal>
+        <p class="fact-num mono">/04</p>
+        <h3>Разработка и моделирование электронных схем</h3>
+        <p>Проектирование схем, подбор компонентов, подготовка документации и проверка работоспособности решения до производства.</p>
+      </article>
+      <article class="service" data-reveal>
+        <p class="fact-num mono">/05</p>
+        <h3>Прототипирование и создание устройств</h3>
+        <p>Собираем первые рабочие образцы, тестируем их, дорабатываем конструкцию и функциональность.</p>
+      </article>
+      <article class="service" data-reveal>
+        <p class="fact-num mono">/06</p>
+        <h3>Сопровождение до реализации</h3>
+        <p>Помогаем пройти путь от идеи до презентации, пилотного образца, портфолио, демонстрации инвесторам или запуска продукта.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. ПРЕИМУЩЕСТВА ===================== -->
+<section class="section" id="advantages">
+  <div class="container">
+    <p class="kicker mono" data-reveal><span class="dot"></span>почему мы</p>
+    <h2 data-reveal>Не просто разработка или обучение —<br>а партнёрство до реального результата</h2>
+    <div class="adv-grid">
+      <article class="adv" data-reveal><h3>Комплексный подход</h3><p>Одна команда помогает пройти все этапы: от обсуждения идеи и обучения до разработки схемы, программирования, создания прототипа и подготовки продукта к реализации.</p></article>
+      <article class="adv" data-reveal><h3>Экспертиза в IT и инженерии</h3><p>Мы объединяем опыт в программировании, AI, электронике, микроконтроллерах и разработке физических устройств.</p></article>
+      <article class="adv" data-reveal><h3>Понятный язык без лишней сложности</h3><p>Объясняем технические процессы доступно — это особенно важно для школьников, студентов и авторов идей без инженерного образования.</p></article>
+      <article class="adv" data-reveal><h3>Индивидуальный маршрут</h3><p>Не предлагаем шаблонных решений. Подбираем технологии, формат обучения и этапы разработки под вашу задачу, уровень подготовки и цели.</p></article>
+      <article class="adv" data-reveal><h3>Ориентация на практику</h3><p>Главный результат — не только знания, документы или презентация, а работающий проект, прототип или понятный план создания продукта.</p></article>
+      <article class="adv" data-reveal><h3>Бесплатная первичная консультация</h3><p>До начала работы поможем разобраться в идее, определить перспективы и выбрать оптимальный сценарий реализации.</p></article>
+    </div>
+    <blockquote class="accent-quote" data-reveal>
+      <p>Ваша идея не должна оставаться только в заметках, эскизах или презентации. Давайте превратим её в проект, который можно показать, протестировать и развивать.</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ===================== 8. ПРОЦЕСС ===================== -->
+<section class="section section--alt" id="process">
+  <div class="container">
+    <p class="kicker mono" data-reveal><span class="dot"></span>как мы работаем</p>
+    <h2 data-reveal>Понятный путь<br>от первой мысли до готового решения</h2>
+    <p class="section-lead" data-reveal>Вы можете прийти к нам с готовым техническим заданием, наброском, презентацией, описанием в нескольких предложениях — или просто с идеей. Мы поможем структурировать её и выбрать следующий шаг.</p>
+    <ol class="steps">
+      <li class="step" data-reveal>
+        <p class="step-num mono">01</p>
+        <h3>Оставляете заявку</h3>
+        <p>Заполните форму обратной связи или свяжитесь с нами удобным способом. Кратко расскажите о задаче, идее или интересующем направлении обучения.</p>
+        <p class="step-result mono">результат: мы получаем вводные данные и готовимся к предметному разговору</p>
+      </li>
+      <li class="step" data-reveal>
+        <p class="step-num mono">02</p>
+        <h3>Получаете бесплатную консультацию</h3>
+        <p>Обсуждаем цель, аудиторию, функциональность будущего решения, ваш уровень подготовки, сроки и возможные ограничения.</p>
+        <p class="step-result mono">результат: понимание, с чего начать и какие варианты реализации возможны</p>
+      </li>
+      <li class="step" data-reveal>
+        <p class="step-num mono">03</p>
+        <h3>Формируем план работы</h3>
+        <p>Определяем этапы: обучение, техническое задание, моделирование, разработка схемы, программирование, создание прототипа или доработка существующего решения.</p>
+        <p class="step-result mono">результат: прозрачная дорожная карта проекта</p>
+      </li>
+      <li class="step" data-reveal>
+        <p class="step-num mono">04</p>
+        <h3>Создаём и тестируем</h3>
+        <p>Разрабатываем продукт или сопровождаем вас в создании собственного проекта. Проверяем работу ключевых функций, тестируем прототип и вносим необходимые улучшения.</p>
+        <p class="step-result mono">результат: рабочая версия решения, документация или готовый проект для портфолио</p>
+      </li>
+      <li class="step" data-reveal>
+        <p class="step-num mono">05</p>
+        <h3>Помогаем двигаться дальше</h3>
+        <p>Подсказываем, как презентовать результат, подготовить проект к дальнейшей разработке, производству, демонстрации или реализации.</p>
+        <p class="step-result mono">результат: понятный следующий шаг для развития вашей идеи</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 9. ПОРТФОЛИО ===================== -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <p class="kicker mono" data-reveal><span class="dot"></span>портфолио</p>
+    <h2 data-reveal>Проекты, которые уже прошли<br>путь от идеи к реализации</h2>
+    <p class="section-lead" data-reveal>Представлены готовые проекты, прошедшие стадии от разработки до завершения: идея, анализ шагов реализации, план-схема, моделирование и отработка цикла, подбор программ и компонентов, сборка и тестирование, отладка режимов работы, финальное тестирование, маркировка и идентификация продукта, масштабирование, продвижение, реализация изделий и формирование отчётности.</p>
+    <div class="dev-banner" data-reveal>
+      <p class="mono">! Данная страница находится в процессе разработки</p>
+      <p>Фотографии, видео, схемы и ссылки на проекты (GitHub, публикации, демонстрации) будут добавляться по мере готовности и подтверждения прав на публикацию.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case" data-reveal>
+        <figure class="case-media" aria-label="Схематическое изображение: устройство на микроконтроллере">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <rect x="120" y="60" width="80" height="60" rx="4" class="c-box"/>
+            <text x="160" y="95" text-anchor="middle" class="c-label">MCU</text>
+            <path class="c-trace" d="M120 75 H70 V50 H40"/><path class="c-trace" d="M120 105 H70 V130 H40"/>
+            <path class="c-trace" d="M200 75 H250 V50 H280"/><path class="c-trace" d="M200 105 H250 V130 H280"/>
+            <circle cx="40" cy="50" r="4" class="c-pad"/><circle cx="40" cy="130" r="4" class="c-pad"/>
+            <circle cx="280" cy="50" r="4" class="c-pad"/><circle cx="280" cy="130" r="4" class="c-pad"/>
+            <rect x="30" y="42" width="20" height="16" rx="2" class="c-chip"/><rect x="270" y="42" width="20" height="16" rx="2" class="c-chip"/>
+            <rect x="30" y="122" width="20" height="16" rx="2" class="c-chip"/><rect x="270" y="122" width="20" height="16" rx="2" class="c-chip"/>
+          </svg>
+        </figure>
+        <p class="case-tag mono">устройство / embedded</p>
+        <h3>Умное устройство на базе микроконтроллера</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Создать компактное устройство для автоматизации определённого процесса.</dd></div>
+          <div><dt>Решение</dt><dd>Разработана электронная схема, программная логика, подключены датчики и исполнительные механизмы.</dd></div>
+          <div><dt>Результат</dt><dd>Собран и протестирован работающий прототип.</dd></div>
+        </dl>
+        <p class="case-tech mono">E-CAD · Arduino IDE</p>
+      </article>
+      <article class="case" data-reveal>
+        <figure class="case-media" aria-label="Схематическое изображение: AI-решение">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <g class="c-net">
+              <circle cx="70" cy="45" r="10" class="c-node"/><circle cx="70" cy="135" r="10" class="c-node"/>
+              <circle cx="160" cy="90" r="12" class="c-node c-node--core"/><text x="160" y="94" text-anchor="middle" class="c-label">AI</text>
+              <circle cx="250" cy="45" r="10" class="c-node"/><circle cx="250" cy="135" r="10" class="c-node"/>
+              <path class="c-trace" d="M80 50 L148 84"/><path class="c-trace" d="M80 130 L148 96"/>
+              <path class="c-trace" d="M240 50 L172 84"/><path class="c-trace" d="M240 130 L172 96"/>
+              <circle cx="160" cy="30" r="6" class="c-pad"/><path class="c-trace" d="M160 36 V78"/>
+              <circle cx="160" cy="150" r="6" class="c-pad"/><path class="c-trace" d="M160 102 V144"/>
+            </g>
+          </svg>
+        </figure>
+        <p class="case-tag mono">ПО / AI</p>
+        <h3>AI-решение для анализа данных</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Использовать AI для обработки информации и упрощения повторяющихся задач.</dd></div>
+          <div><dt>Решение</dt><dd>Разработан алгоритм, настроена логика обработки данных, подготовлен пользовательский сценарий.</dd></div>
+          <div><dt>Результат</dt><dd>Создана демонстрационная версия решения.</dd></div>
+        </dl>
+        <p class="case-tech mono">AI-модели · пайплайны данных</p>
+      </article>
+      <article class="case" data-reveal>
+        <figure class="case-media" aria-label="Схематическое изображение: учебный проект">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <path class="c-trace" d="M50 140 L110 60 L170 120 L230 50 L280 110"/>
+            <circle cx="50" cy="140" r="6" class="c-pad"/><circle cx="110" cy="60" r="8" class="c-node"/>
+            <circle cx="170" cy="120" r="8" class="c-node"/><circle cx="230" cy="50" r="8" class="c-node"/>
+            <circle cx="280" cy="110" r="6" class="c-pad"/>
+            <path class="c-trace c-trace--dash" d="M40 155 H290"/>
+            <text x="40" y="172" class="c-label">рост навыка →</text>
+          </svg>
+        </figure>
+        <p class="case-tag mono">образование / проект</p>
+        <h3>Учебный инженерный проект</h3>
+        <dl>
+          <div><dt>Задача</dt><dd>Дать ученику или студенту практический опыт создания устройства.</dd></div>
+          <div><dt>Решение</dt><dd>Участник прошёл путь от идеи и изучения основ до сборки и презентации собственного проекта.</dd></div>
+          <div><dt>Результат</dt><dd>Готовый проект для портфолио, конкурса или дальнейшего развития.</dd></div>
+        </dl>
+        <p class="case-tech mono">микроконтроллеры · прототипирование</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10. ОТЗЫВЫ ===================== -->
+<section class="section section--alt" id="testimonials">
+  <div class="container">
+    <p class="kicker mono" data-reveal><span class="dot"></span>отзывы</p>
+    <h2 data-reveal>Нам доверяют идеи, обучение<br>и создание первых прототипов</h2>
+    <div class="quote-grid">
+      <blockquote class="quote" data-reveal>
+        <p>«До обучения я практически не работал с электроникой и микроконтроллерами. Благодаря понятным объяснениям и практике смог собрать собственный проект и добавить его в портфолио».</p>
+        <footer class="mono">— ученик / студент <span class="quote-note">(имя будет добавлено с разрешения)</span></footer>
+      </blockquote>
+      <blockquote class="quote" data-reveal>
+        <p>«У меня была только концепция и примерный эскиз. На консультации помогли понять, какие этапы нужны, а затем разработали рабочий прототип. Особенно ценно, что всё объясняли понятным языком».</p>
+        <footer class="mono">— автор идеи <span class="quote-note">(имя и проект уточняются)</span></footer>
+      </blockquote>
+      <blockquote class="quote" data-reveal>
+        <p>«Получили структурированный план разработки, техническую экспертизу и помощь в создании демонстрационной версии продукта. Это позволило быстрее перейти к следующему этапу проекта».</p>
+        <footer class="mono">— представитель команды <span class="quote-note">(имя и компания уточняются)</span></footer>
+      </blockquote>
+    </div>
+    <p class="section-note" data-reveal>Фотографии с занятий, сертификаты, публикации и логотипы партнёров будут добавлены по мере получения разрешений.</p>
+  </div>
+</section>
+
+<!-- ===================== 11. КОМУ ПОДХОДИМ ===================== -->
+<section class="section" id="audience">
+  <div class="container">
+    <p class="kicker mono" data-reveal><span class="dot"></span>выберите свой сценарий</p>
+    <h2 data-reveal>Кому мы подходим</h2>
+    <div class="aud-grid">
+      <article class="aud" data-reveal>
+        <p class="fact-num mono">/01</p>
+        <h3>Для школьников</h3>
+        <p>Если интересуетесь технологиями, робототехникой, AI или хотите создать первый проект для конкурса, поступления или портфолио — поможем начать с понятного уровня и получить практический результат.</p>
+        <button class="btn btn-ghost btn-sm" type="button" data-goal="Хочу обучаться">Начать обучение</button>
+      </article>
+      <article class="aud" data-reveal>
+        <p class="fact-num mono">/02</p>
+        <h3>Для студентов</h3>
+        <p>Если хотите дополнить теоретические знания практикой, собрать собственный прототип, подготовить проект для диплома, хакатона или будущей карьеры — подберём направление и формат работы.</p>
+        <button class="btn btn-ghost btn-sm" type="button" data-goal="Хочу обучаться">Выбрать проектное направление</button>
+      </article>
+      <article class="aud" data-reveal>
+        <p class="fact-num mono">/03</p>
+        <h3>Для творческих специалистов и авторов идей</h3>
+        <p>Если вы придумали устройство, сервис, инсталляцию, интерактивный объект или продукт, но не знаете, как реализовать техническую часть, — станем вашей инженерной командой.</p>
+        <button class="btn btn-ghost btn-sm" type="button" data-goal="Хочу разработать проект">Обсудить идею</button>
+      </article>
+      <article class="aud" data-reveal>
+        <p class="fact-num mono">/04</p>
+        <h3>Для стартапов и команд</h3>
+        <p>Если нужно быстро проверить гипотезу, создать MVP, прототип или техническую концепцию продукта — поможем выбрать оптимальный путь разработки.</p>
+        <button class="btn btn-ghost btn-sm" type="button" data-goal="Хочу разработать проект">Получить оценку проекта</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12. FAQ ===================== -->
+<section class="section section--alt" id="faq">
+  <div class="container container--narrow">
+    <p class="kicker mono" data-reveal><span class="dot"></span>FAQ</p>
+    <h2 data-reveal>Ответы на частые вопросы</h2>
+    <div class="faq-list" data-reveal>
+      <details>
+        <summary>Можно ли обратиться, если у меня есть только идея без технического задания?</summary>
+        <p>Да. Вам не обязательно разбираться в программировании, электронике или AI. Достаточно описать идею, цель и желаемый результат. На консультации мы поможем определить возможности реализации и составить план дальнейших действий.</p>
+      </details>
+      <details>
+        <summary>Подходит ли обучение тем, кто никогда не занимался программированием?</summary>
+        <p>Да. Формат и содержание обучения подбираются с учётом стартового уровня. Важно желание разобраться, учиться на практике и создавать собственные проекты.</p>
+      </details>
+      <details>
+        <summary>Можно ли заказать только отдельный этап разработки?</summary>
+        <p>Да. Вы можете обратиться за консультацией, моделированием схемы, программированием микроконтроллера, разработкой прототипа, технической оценкой идеи или сопровождением уже начатого проекта.</p>
+      </details>
+      <details>
+        <summary>Сколько времени занимает создание прототипа?</summary>
+        <p>Срок зависит от сложности задачи, количества функций, необходимости разработки электроники, программного обеспечения, закупки компонентов и тестирования. После первичного обсуждения мы сможем предложить реалистичный план работ.</p>
+      </details>
+      <details>
+        <summary>Можно ли посмотреть готовые разработки до обращения?</summary>
+        <p>Да. Перейдите в раздел «Портфолио», чтобы ознакомиться с авторскими разработками, примерами устройств, учебных проектов и технологических решений. Раздел наполняется материалами по мере готовности.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13. ФИНАЛЬНЫЙ CTA ===================== -->
+<section class="section cta-final" id="cta">
+  <div class="container cta-inner" data-reveal>
+    <h2>Ваша идея может стать реальным проектом<br>уже с первого разговора</h2>
+    <p>Расскажите, что вы хотите создать, чему хотите научиться или какую задачу нужно решить. Мы бесплатно оценим стартовую точку и поможем определить путь от замысла до результата.</p>
+    <p class="cta-benefit mono">без сложных терминов, лишних этапов и неопределённости — с понятным планом и профессиональной поддержкой</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Получить бесплатную консультацию</a>
+      <a class="btn btn-ghost" href="#portfolio">Посмотреть готовые проекты</a>
+    </div>
+    <p class="hero-note">Можно прийти с идеей, эскизом, презентацией, существующим прототипом или просто желанием начать разбираться в AI и электронике.</p>
+  </div>
+</section>
+
+<!-- ===================== 14. КОНТАКТНАЯ ФОРМА ===================== -->
+<section class="section" id="contact">
+  <div class="container container--narrow">
+    <p class="kicker mono" data-reveal><span class="dot"></span>контакт</p>
+    <h2 data-reveal>Расскажите о своей идее —<br>мы поможем найти путь к её реализации</h2>
+    <form class="lead-form" id="leadForm" novalidate data-reveal>
+      <div class="form-row">
+        <div class="field">
+          <label for="fName">Имя <b>*</b></label>
+          <input type="text" id="fName" name="name" required autocomplete="name" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+          <label for="fPhone">Телефон или удобный способ связи <b>*</b></label>
+          <input type="text" id="fPhone" name="contact" required autocomplete="tel" placeholder="+7 ___ ___-__-__ или ник в мессенджере">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="fEmail">E-mail</label>
+          <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="fGoal">Цель обращения <b>*</b></label>
+          <select id="fGoal" name="goal" required>
+            <option value="" selected disabled>Выберите вариант</option>
+            <option>Хочу обучаться</option>
+            <option>Хочу разработать проект</option>
+            <option>Нужна консультация</option>
+            <option>Хочу доработать существующий прототип</option>
+            <option>Другое</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fMsg">Кратко опишите вашу идею или задачу <b>*</b></label>
+        <textarea id="fMsg" name="message" rows="5" required placeholder="Например: хочу собрать умное устройство для… / интересует обучение для…"></textarea>
+      </div>
+      <div class="field">
+        <label for="fFile">Прикрепить файл / презентацию / эскиз <span class="field-opt">(опционально)</span></label>
+        <input type="file" id="fFile" name="attachment">
+      </div>
+      <label class="agree">
+        <input type="checkbox" id="fAgree" required>
+        <span>Согласен(на) на обработку персональных данных <b>*</b></span>
+      </label>
+      <!-- honeypot против спама -->
+      <input type="text" name="company_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        <p class="form-note">Мы свяжемся с вами, уточним детали и предложим следующий шаг. Первичная консультация — бесплатно.</p>
+      </div>
+      <p class="form-devnote mono">demo: приём заявок на сервер будет подключён при размещении сайта — сейчас форма показывает подтверждение локально</p>
+    </form>
+    <div class="form-success" id="formSuccess" hidden>
+      <p class="mono">// заявка сформирована</p>
+      <h3>Спасибо! Мы получили вашу заявку.</h3>
+      <p>Свяжемся с вами в ближайшее время, уточним детали и предложим следующий шаг. Первичная консультация — бесплатно.</p>
+      <button class="btn btn-ghost btn-sm" type="button" id="formReset">Отправить ещё одну заявку</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== 15. ФУТЕР ===================== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-about">
+      <p class="logo-mark">86<i>IT</i>Lab</p>
+      <p class="footer-slogan mono">Ваши идеи + наши инструменты = успех!</p>
+      <p>Платформа обучения AI-инженерингу и разработки технологических продуктов: от идеи, схемы и кода — до готового прототипа.</p>
+    </div>
+    <nav class="footer-col" aria-label="Навигация в подвале">
+      <p class="footer-title mono">навигация</p>
+      <a href="#solution">Обучение</a>
+      <a href="#services">Разработка проектов</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#process">Процесс работы</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="footer-col">
+      <p class="footer-title mono">контакты</p>
+      <p>Телефон: <span class="placeholder-mark">будет добавлен</span></p>
+      <p>E-mail: <span class="placeholder-mark">будет добавлен</span></p>
+      <p>Telegram / WhatsApp: <span class="placeholder-mark">будут добавлены</span></p>
+      <p>Ханты-Мансийск · онлайн по России и СНГ</p>
+      <p class="footer-devnote mono">контакты — заглушки, подставим реальные при запуске</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-title mono">социальные сети</p>
+      <div class="social-chips" aria-label="Социальные сети (скоро)">
+        <span class="chip chip--soon" title="Ссылка будет добавлена при запуске">Telegram</span>
+        <span class="chip chip--soon" title="Ссылка будет добавлена при запуске">VK</span>
+        <span class="chip chip--soon" title="Ссылка будет добавлена при запуске">YouTube</span>
+        <span class="chip chip--soon" title="Ссылка будет добавлена при запуске">GitHub</span>
+      </div>
+      <p class="footer-title mono footer-title--gap">документы</p>
+      <div class="legal-list">
+        <button type="button" class="legal-link" data-doc="Политика конфиденциальности">Политика конфиденциальности</button>
+        <button type="button" class="legal-link" data-doc="Согласие на обработку персональных данных">Согласие на обработку ПД</button>
+        <button type="button" class="legal-link" data-doc="Пользовательское соглашение">Пользовательское соглашение</button>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 86ITLab — Лаборатория инженерных решений. Все права защищены.</p>
+    <p class="mono footer-bottom-tag">от замысла до железа</p>
+  </div>
+</footer>
+
+<!-- Модальное окно (юр. документы) -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Закрыть окно">✕</button>
+    <p class="mono modal-kicker">86ITLab</p>
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
