@@ -133,7 +133,7 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      /* honeypot: молча "отправляем" спам-ботов */
+      /* honeypot: молча \"отправляем\" спам-ботов */
       if (form.elements.company_hp && form.elements.company_hp.value) {
         form.hidden = true;
         if (success) success.hidden = false;
@@ -181,6 +181,31 @@
       form.hidden = false;
       if (success) success.hidden = true;
       form.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  /* ---------- кнопка «Наверх» ---------- */
+  var toTop = document.getElementById("toTop");
+  if (toTop) {
+    var TO_TOP_OFFSET = 350;
+    var syncToTop = function () {
+      toTop.classList.toggle("is-visible", window.scrollY > TO_TOP_OFFSET);
+    };
+    window.addEventListener("scroll", syncToTop, { passive: true });
+    window.addEventListener("resize", syncToTop);
+    syncToTop();
+
+    toTop.addEventListener("click", function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      var header = document.getElementById("top");
+      if (header) {
+        header.setAttribute("tabindex", "-1");
+        header.focus({ preventScroll: true });
+      }
     });
   }
 })();
